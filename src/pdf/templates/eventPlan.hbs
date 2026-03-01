@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<title>Kế hoạch sự kiện</title>
+
+<style>
+body {
+  font-family: "Times New Roman";
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ===== LEVEL ===== */
+
+.level-1 {
+  font-weight: bold;
+  margin-left: 0cm;
+}
+
+.level-2 {
+  font-weight: bold;
+  margin-left: 0cm;
+}
+
+.level-2-content {
+  margin-left: 1.27cm;
+}
+
+.level-3 {
+  font-weight: bold;
+  margin-left: 1.27cm;
+}
+
+.level-3-content {
+  margin-left: 2.2cm;
+}
+
+/* ===== LIST ===== */
+
+.custom-list {
+  list-style-type: disc;
+  margin-left: 2.2cm;
+  padding-left: 0.5cm;
+}
+
+.custom-list li {
+  margin-bottom: 4px;
+}
+
+/* ===== TABLE ===== */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td, th {
+  border: 1px solid black;
+  padding: 6px;
+}
+
+.no-border td {
+  border: none;
+}
+
+.center { text-align: center; }
+.right { text-align: right; }
+.bold { font-weight: bold; }
+
+/* ===== SIGNATURE ===== */
+
+.signature-table {
+  width: 100%;
+  margin-top: 30px;
+  border-collapse: collapse;
+}
+
+.signature-table td {
+  border: 1px solid black;   /* KHUNG ĐÃ BẬT */
+  height: 120px;
+  text-align: center;
+  vertical-align: top;
+  padding-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div style="
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 25px;
+">
+
+  <!-- LEFT -->
+  <div style="width: 48%; text-align: center;">
+    <div style="font-weight: bold;">
+      TRUNG TÂM FPT POLYTECHNIC {{campus}}
+    </div>
+    <div style="font-weight: bold; margin-top: 4px;">
+      BM {{department}}
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div style="width: 48%; text-align: center;">
+    <div style="font-weight: bold;">
+      CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+    </div>
+    <div style="margin-top: 4px;">
+      Độc lập - Tự do - Hạnh phúc
+    </div>
+    <div style="margin-top: 6px;">
+      <span style="
+        display: inline-block;
+        width: 150px;
+        border-bottom: 1px solid black;
+      "></span>
+    </div>
+  </div>
+
+</div>
+
+<h3 class="center bold">
+KẾ HOẠCH TỔ CHỨC {{contestOrEvent}}
+</h3>
+
+<h2 class="center bold" style="font-style: italic;">
+{{eventName}}
+</h2>
+
+<p class="level-1">I. MỤC ĐÍCH</p>
+<p class="level-2-content">{{purpose}}</p>
+
+<p class="level-1">II. KẾ HOẠCH</p>
+
+<p class="level-2">1. Thành phần ban tổ chức, nhân sự:</p>
+<p class="level-3">- Lập kế hoạch, chuẩn bị và tổ chức sự kiện:</p>
+
+<ul class="custom-list">
+{{#each organizers}}
+<li>{{this}}</li>
+{{/each}}
+</ul>
+
+<p class="level-2">2. Địa điểm tổ chức:</p>
+<p class="level-2-content">{{location}}</p>
+
+<p class="level-2">3. Thời gian:</p>
+<p class="level-2-content">{{time}}</p>
+
+<p class="level-2">4. Đối tượng tham gia:</p>
+<p class="level-2-content">{{participants}}</p>
+
+<p class="level-2">5. Cách thức triển khai:</p>
+
+{{#each implementationSections}}
+  <p class="level-3">5.{{inc @index}} {{this.title}}</p>
+
+  {{#if this.description}}
+    <p class="level-3-content">{{this.description}}</p>
+  {{/if}}
+
+  {{#if this.list}}
+    <ul class="custom-list">
+      {{#each this.list}}
+        <li>{{this}}</li>
+      {{/each}}
+    </ul>
+  {{/if}}
+
+  {{#if this.table}}
+    <div style="margin-left:2.2cm;">
+      <table>
+        <tr>
+          <th>{{this.table.header1}}</th>
+          <th>{{this.table.header2}}</th>
+        </tr>
+        {{#each this.table.rows}}
+        <tr>
+          <td>{{this.col1}}</td>
+          <td>{{this.col2}}</td>
+        </tr>
+        {{/each}}
+      </table>
+    </div>
+  {{/if}}
+
+{{/each}}
+
+<p class="level-2">6. Truyền thông:</p>
+
+<ul class="custom-list">
+{{#each communications}}
+<li>{{this}}</li>
+{{/each}}
+</ul>
+
+<br/>
+
+<p class="level-1">III. DỰ TRÙ KINH PHÍ (Giá đã bao gồm thuế)</p>
+
+<table>
+<tr>
+<th>STT</th>
+<th>Nội dung</th>
+<th>SL</th>
+<th>ĐVT</th>
+<th>Đơn giá</th>
+<th>Thành tiền</th>
+<th>Ghi chú</th>
+</tr>
+
+{{#each budgets}}
+<tr>
+<td>{{inc @index}}</td>
+<td>{{this.name}}</td>
+<td class="center">{{this.quantity}}</td>
+<td class="center">{{this.unit}}</td>
+<td class="right">{{formatCurrency this.price}}</td>
+<td class="right">{{formatCurrency this.total}}</td>
+<td>{{this.note}}</td>
+</tr>
+{{/each}}
+
+<tr>
+<td colspan="5" class="right bold">TỔNG</td>
+<td class="right bold">{{formatCurrency grandTotal}}</td>
+<td></td>
+</tr>
+</table>
+
+<p><strong>Bằng chữ:</strong> {{totalInWords}}</p>
+
+<br/>
+
+<div class="right">
+TP.Hồ Chí Minh, ngày {{signDate}}
+</div>
+
+<table class="signature-table">
+<tr>
+<td>
+<strong>Người lập</strong><br/><br/><br/>
+<strong>{{createdBy}}</strong>
+</td>
+
+<td>
+<strong>Người xem xét</strong><br/><br/><br/>
+<strong>{{reviewedBy}}</strong>
+</td>
+
+<td>
+<strong>Phê duyệt</strong><br/><br/><br/>
+<strong>{{approvedBy}}</strong>
+</td>
+</tr>
+</table>
+
+</body>
+</html>
